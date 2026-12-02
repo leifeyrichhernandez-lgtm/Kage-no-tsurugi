@@ -1,4 +1,4 @@
-// AMEGATANA - kompakt udgave (<220 linjer, alt inkluderet)
+// AMEGATANA - kompakt udgave med fugle (<235 linjer)
 const W = 960, H = 540, WORLD_W = 3400, WORLD_H = 1050;
 
 class ForestScene extends Phaser.Scene {
@@ -28,6 +28,12 @@ class ForestScene extends Phaser.Scene {
     g.fillStyle(0x111111).fillRect(8, 3, 16, 4).fillRect(7, 45, 5, 6).fillRect(19, 44, 5, 6);
     g.fillStyle(0xb81d1d).fillRect(7, 30, 18, 4).fillRect(2, 2, 9, 3);
     tex('samurai_fall', 32, 52);
+
+    // fugl (2 frames)
+    g.fillStyle(0x7a9eb0).fillRect(8, 8, 8, 4).fillRect(2, 2, 7, 4).fillRect(15, 2, 7, 4);
+    tex('bird_up', 24, 16);
+    g.fillStyle(0x7a9eb0).fillRect(8, 6, 8, 4).fillRect(2, 10, 7, 4).fillRect(15, 10, 7, 4);
+    tex('bird_down', 24, 16);
 
     // ninja, shuriken-ninja, shuriken, boss & torii-alter
     g.fillStyle(0x09090d).fillRect(5, 8, 18, 44);
@@ -91,6 +97,17 @@ class ForestScene extends Phaser.Scene {
     this.moon = this.add.circle(740, 110, 54, 0xeef5ed, 0.9).setScrollFactor(0.04);
     for (let x = 40; x < WORLD_W; x += 150) {
       this.add.image(x, WORLD_H / 2, 'bamboo').setScrollFactor(0.35, 0.7).setAlpha(0.6);
+    }
+
+    // fugle oppe i himlen
+    if (!this.anims.exists('bird_fly')) {
+      this.anims.create({ key: 'bird_fly', frames: [{ key: 'bird_up' }, { key: 'bird_down' }], frameRate: 6, repeat: -1 });
+    }
+    this.birds = this.add.group();
+    for (let i = 0; i < 16; i++) {
+      const b = this.add.sprite(Phaser.Math.Between(0, WORLD_W), Phaser.Math.Between(50, 380), 'bird_up').setScrollFactor(0.4, 0.6).setScale(Phaser.Math.FloatBetween(0.9, 1.4)).setDepth(5);
+      b.play('bird_fly'); b.speed = Phaser.Math.FloatBetween(40, 85) * (Math.random() < 0.5 ? 1 : -1); b.setFlipX(b.speed < 0);
+      this.birds.add(b);
     }
 
     this.platforms = this.physics.add.staticGroup();
@@ -159,15 +176,3 @@ class ForestScene extends Phaser.Scene {
   }
 
   updateEnemies(t) {
-    this.shurikens.children.iterate(s => { if (s && s.active) { s.angle += 14; if (t - s.bornAt > 3000) s.destroy(); } });
-    const bossOn = this.boss && this.boss.active && Math.abs(this.player.x - this.boss.x) < 620;
-    [this.bossBarBg, this.bossBarFill, this.bossTitle].forEach(o => o.setVisible(bossOn));
-    if (bossOn) this.bossBarFill.width = Math.max(0, 416 * (this.boss.hp / this.boss.maxHp));
-
-    this.enemies.children.iterate(n => {
-      if (!n || !n.active) return;
-      if (n.aiState === 'stunned') { n.setTint(0x5dade2); if (t >= n.stateUntil) { n.clearTint(); n.aiState = 'patrol'; } return; }
-      const dx = this.player.x - n.x, dy = Math.abs(this.player.y - n.y), dist = Math.abs(dx), isBoss = n.enemyKind === 'boss', isRanged = n.enemyKind === 'ranged';
-
-      if (n.aiState === 'patrol') {
-        n.clearTint();
