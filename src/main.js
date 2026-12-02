@@ -1,4 +1,4 @@
-// AMEGATANA - samurai-metroidvania (Phaser 3)
+// AMEGATANA - samurai-metroidvania (Phaser 3.80.1)
 const W = 960, H = 540, WORLD_W = 3400, WORLD_H = 1050;
 
 class ForestScene extends Phaser.Scene {
@@ -10,7 +10,7 @@ class ForestScene extends Phaser.Scene {
     const g = this.make.graphics({ x: 0, y: 0, add: false });
     const tex = (k, w, h) => { g.generateTexture(k, w, h); g.clear(); };
 
-    // --- SAMURAI (stående/løb) ---
+    // samurai (stående/løb)
     g.fillStyle(0x14141a).fillRect(6, 32, 20, 14);
     g.fillStyle(0x2a2a35).fillRect(7, 16, 18, 17);
     g.fillStyle(0xd9b38c).fillRect(10, 17, 12, 10).fillRect(10, 4, 12, 11);
@@ -19,7 +19,7 @@ class ForestScene extends Phaser.Scene {
     g.fillStyle(0x0b0b0e).fillRect(3, 28, 22, 3);
     tex('samurai', 32, 52);
 
-    // --- SAMURAI (hop) ---
+    // samurai (hop)
     g.fillStyle(0x14141a).fillRect(7, 30, 18, 12).fillRect(15, 28, 10, 8);
     g.fillStyle(0x2a2a35).fillRect(8, 14, 16, 17);
     g.fillStyle(0xd9b38c).fillRect(10, 15, 11, 9).fillRect(10, 2, 12, 11);
@@ -28,7 +28,7 @@ class ForestScene extends Phaser.Scene {
     g.fillStyle(0x0b0b0e).fillRect(3, 26, 22, 3);
     tex('samurai_jump', 32, 52);
 
-    // --- SAMURAI (fald) ---
+    // samurai (fald)
     g.fillStyle(0x14141a).fillRect(5, 32, 22, 13);
     g.fillStyle(0x2a2a35).fillRect(7, 17, 18, 16);
     g.fillStyle(0xd9b38c).fillRect(10, 18, 12, 9).fillRect(10, 5, 12, 11);
@@ -37,7 +37,7 @@ class ForestScene extends Phaser.Scene {
     g.fillStyle(0x0b0b0e).fillRect(3, 28, 22, 3);
     tex('samurai_fall', 32, 52);
 
-    // --- NÆRKAMPS-NINJA (sort/rød) ---
+    // nærkamps-ninja
     g.fillStyle(0x09090d).fillRect(5, 8, 18, 40);
     g.fillStyle(0x16161f).fillRect(7, 18, 14, 16);
     g.fillStyle(0x9b1c1c).fillRect(7, 13, 14, 4).fillRect(1, 14, 6, 3);
@@ -45,7 +45,7 @@ class ForestScene extends Phaser.Scene {
     g.fillStyle(0x09090d).fillRect(7, 46, 5, 6).fillRect(16, 46, 5, 6);
     tex('ninja', 28, 52);
 
-    // --- SHURIKEN-NINJA (mørkeblå/lilla) ---
+    // shuriken-ninja
     g.fillStyle(0x0d1326).fillRect(5, 8, 18, 40);
     g.fillStyle(0x1b2847).fillRect(7, 18, 14, 16);
     g.fillStyle(0x3498db).fillRect(7, 13, 14, 4).fillRect(1, 14, 6, 3);
@@ -53,29 +53,29 @@ class ForestScene extends Phaser.Scene {
     g.fillStyle(0x0d1326).fillRect(7, 46, 5, 6).fillRect(16, 46, 5, 6);
     tex('ninja_ranged', 28, 52);
 
-    // --- SHURIKEN ---
+    // shuriken
     g.fillStyle(0xdbe9f4).fillRect(5, 0, 4, 14).fillRect(0, 5, 14, 4);
     g.fillStyle(0x5dade2).fillRect(6, 6, 2, 2);
     tex('shuriken', 14, 14);
 
-    // --- ELITE SAMURAI BOSS ---
-    g.fillStyle(0x1a0b0e).fillRect(8, 38, 28, 22); // tung hakama
-    g.fillStyle(0x5c1118).fillRect(6, 16, 32, 24); // rød rustning
-    g.fillStyle(0x2b2b33).fillRect(2, 16, 8, 12).fillRect(34, 16, 8, 12); // skulderplader
-    g.fillStyle(0xd9b38c).fillRect(14, 6, 16, 12); // ansigt
-    g.fillStyle(0x1c1c24).fillRect(10, 2, 24, 6); // kabuto hjelm
-    g.fillStyle(0xf1c40f).fillRect(18, 0, 8, 4).fillRect(14, 2, 3, 5).fillRect(27, 2, 3, 5); // guld-horn
+    // elite samurai boss
+    g.fillStyle(0x1a0b0e).fillRect(8, 38, 28, 22);
+    g.fillStyle(0x5c1118).fillRect(6, 16, 32, 24);
+    g.fillStyle(0x2b2b33).fillRect(2, 16, 8, 12).fillRect(34, 16, 8, 12);
+    g.fillStyle(0xd9b38c).fillRect(14, 6, 16, 12);
+    g.fillStyle(0x1c1c24).fillRect(10, 2, 24, 6);
+    g.fillStyle(0xf1c40f).fillRect(18, 0, 8, 4).fillRect(14, 2, 3, 5).fillRect(27, 2, 3, 5);
     g.fillStyle(0x111111).fillRect(10, 60, 8, 8).fillRect(26, 60, 8, 8);
     tex('boss', 44, 68);
 
-    // --- RENSELSES-ALTER (TORII PORT) ---
+    // renselses-alter (torii)
     g.fillStyle(0x6e1414).fillRect(14, 16, 10, 74).fillRect(66, 16, 10, 74);
     g.fillStyle(0x8f1d1d).fillRect(4, 8, 82, 10).fillRect(10, 26, 70, 7);
     g.fillStyle(0x1a1a1a).fillRect(0, 2, 90, 6);
-    g.fillStyle(0x3a3a3a).fillRect(32, 66, 26, 24); // sten-alter
+    g.fillStyle(0x3a3a3a).fillRect(32, 66, 26, 24);
     tex('shrine', 90, 90);
 
-    // --- JORD, PLATFORME & PARKOUR-VÆGGE ---
+    // jord, platforme & vægge
     g.fillStyle(0x120e0a).fillRect(0, 8, 64, 72);
     g.fillStyle(0x1f1811).fillRect(4, 14, 24, 18).fillRect(36, 26, 20, 22);
     g.fillStyle(0x284d2e).fillRect(0, 0, 64, 9);
@@ -91,7 +91,7 @@ class ForestScene extends Phaser.Scene {
     g.fillStyle(0x112617).fillRect(0, 0, 4, 64).fillRect(20, 0, 4, 64).fillRect(0, 30, 24, 4);
     tex('wall', 24, 64);
 
-    // --- REGN, GNIST, ILDFLUE & SVÆRD-SVING ---
+    // regn, gnist, ildflue & sværd-sving
     g.fillStyle(0x9ec5e6, 0.5).fillRect(0, 0, 2, 16);
     tex('rain', 2, 16);
 
@@ -105,7 +105,7 @@ class ForestScene extends Phaser.Scene {
     g.fillStyle(0x060d09, 1).fillEllipse(24, 22, 56, 36);
     tex('slash', 72, 44);
 
-    // --- BAMBUSSTAMMER ---
+    // bambusstammer
     g.fillStyle(0x0f1f15).fillRect(14, 0, 12, WORLD_H);
     for (let y = 80; y < WORLD_H; y += 140) {
       g.fillStyle(0x08120c).fillRect(14, y, 12, 4);
@@ -129,7 +129,6 @@ class ForestScene extends Phaser.Scene {
     this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
     this.cameras.main.setBackgroundColor('#060d09');
 
-    // sværd-status (kan opgraderes ved alteret!)
     this.sword = {
       name: 'Rusty Amegatana',
       damage: 8,
@@ -137,7 +136,7 @@ class ForestScene extends Phaser.Scene {
     };
     this.forestCleansed = false;
 
-    // --- ATMOSFÆRE ---
+    // atmosfære
     this.skyTint = this.add.rectangle(W / 2, H / 2, W, H, 0x0b181c, 0.35).setScrollFactor(0);
     this.moon = this.add.circle(740, 110, 54, 0xeef5ed, 0.9).setScrollFactor(0.04);
     this.moonGlow = this.add.circle(740, 110, 96, 0x9ec5e6, 0.14).setScrollFactor(0.04);
@@ -151,7 +150,7 @@ class ForestScene extends Phaser.Scene {
         .setScrollFactor(0.55, 0.85).setAlpha(0.8);
     }
 
-    // --- BANE, PARKOUR-PLATFORME & VÆGGE TIL WALL-JUMP ---
+    // bane & platforme
     this.platforms = this.physics.add.staticGroup();
     const groundY = WORLD_H - 40;
     for (let x = 0; x < WORLD_W; x += 64) {
@@ -165,7 +164,6 @@ class ForestScene extends Phaser.Scene {
       { x: 1500, y: WORLD_H - 300, count: 3 },
       { x: 1920, y: WORLD_H - 205, count: 4 },
       { x: 2360, y: WORLD_H - 295, count: 3 },
-      // høje parkour-platforme
       { x: 460, y: WORLD_H - 425, count: 3 },
       { x: 860, y: WORLD_H - 515, count: 4 },
       { x: 1320, y: WORLD_H - 445, count: 3 },
@@ -181,7 +179,7 @@ class ForestScene extends Phaser.Scene {
       }
     });
 
-    // lodrette bambusvægge til wall-jump
+    // lodrette vægge til wall-jump
     const walls = [
       { x: 630, yTop: WORLD_H - 460, blocks: 5 },
       { x: 1250, yTop: WORLD_H - 680, blocks: 6 },
@@ -194,14 +192,14 @@ class ForestScene extends Phaser.Scene {
       }
     });
 
-    // --- RENSELSES-ALTER (TORII) FOR ENDEN AF BANEN ---
+    // renselses-alter
     this.shrine = this.add.image(3240, WORLD_H - 125, 'shrine').setDepth(4);
     this.shrineLight = this.add.circle(3240, WORLD_H - 115, 45, 0xf7dc6f, 0).setDepth(3);
     this.shrinePrompt = this.add.text(3240, WORLD_H - 190, '', {
       fontFamily: 'monospace', fontSize: '14px', fontStyle: 'bold', color: '#f9e79f'
     }).setOrigin(0.5).setDepth(25);
 
-    // --- SPILLER (SAMURAI) ---
+    // spiller
     this.player = this.physics.add.sprite(160, WORLD_H - 140, 'samurai');
     this.player.setCollideWorldBounds(true);
     this.player.body.setSize(20, 48).setOffset(6, 4);
@@ -210,15 +208,13 @@ class ForestScene extends Phaser.Scene {
     this.player.facing = 1;
     this.player.invulnUntil = 0;
 
-    // bevægelse & parkour-variabler
     this.coyoteUntil = 0;
     this.jumpBufferUntil = 0;
-    this.jumpsLeft = 2; // dobbelthop!
+    this.jumpsLeft = 2;
     this.wallJumpLockUntil = 0;
     this.dashUntil = 0;
     this.dashCooldownUntil = 0;
 
-    // kamp-variabler
     this.comboStep = 0;
     this.comboResetAt = 0;
     this.attackCooldownUntil = 0;
@@ -228,22 +224,31 @@ class ForestScene extends Phaser.Scene {
 
     this.slashSprite = this.add.image(0, 0, 'slash').setVisible(false).setDepth(10);
 
-    // --- FJENDER & PROJEKTILER ---
+    // fjender & projektiler
     this.enemies = this.physics.add.group();
     this.shurikens = this.physics.add.group({ allowGravity: false });
 
-    // almindelige ninjaer
     this.spawnNinja(680, WORLD_H - 140, 'melee');
     this.spawnNinja(1850, WORLD_H - 140, 'melee');
     this.spawnNinja(920, WORLD_H - 570, 'melee');
 
-    // shuriken-kastende ninjaer
     this.spawnNinja(1250, WORLD_H - 140, 'ranged');
     this.spawnNinja(2350, WORLD_H - 140, 'ranged');
     this.spawnNinja(1800, WORLD_H - 600, 'ranged');
 
-    // Elite-Samurai Boss for enden af skoven
     this.boss = this.spawnBoss(2960, WORLD_H - 150);
 
     this.physics.add.collider(this.player, this.platforms);
     this.physics.add.collider(this.enemies, this.platforms);
+    this.physics.add.overlap(this.player, this.enemies, this.onEnemyTouch, null, this);
+    this.physics.add.overlap(this.player, this.shurikens, this.onShurikenHitPlayer, null, this);
+    this.physics.add.overlap(this.shurikens, this.enemies, this.onShurikenHitEnemy, null, this);
+    this.physics.add.collider(this.shurikens, this.platforms, s => s.destroy());
+
+    this.cameras.main.startFollow(this.player, true, 0.1, 0.12);
+
+    // regn & ildfluer
+    this.rainEmitter = this.add.particles(0, 0, 'rain', {
+      x: { min: 0, max: WORLD_W },
+      y: { min: 0, max: WORLD_H - 300 },
+      lifespan: 950,
