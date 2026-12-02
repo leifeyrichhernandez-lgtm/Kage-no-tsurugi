@@ -96,15 +96,17 @@ class ForestScene extends Phaser.Scene {
     this.platforms = this.physics.add.staticGroup();
     for (let x = 0; x < WORLD_W; x += 64) this.platforms.create(x + 32, WORLD_H - 40, 'ground');
 
-    const ledges = [, [700, 285, 3], [1080, 195, 4], [1500, 300, 3], [1920, 205, 4], [2360, 295, 3],
-, [860, 515, 4], [1320, 445, 3], [1740, 545, 4], [2180, 465, 3],
-, [1560, 675, 3], [2020, 755, 4]
+    const ledges = [
+      { x: 340, h: 165, c: 4 }, { x: 700, h: 285, c: 3 }, { x: 1080, h: 195, c: 4 }, { x: 1500, h: 300, c: 3 }, { x: 1920, h: 205, c: 4 }, { x: 2360, h: 295, c: 3 },
+      { x: 460, h: 425, c: 3 }, { x: 860, h: 515, c: 4 }, { x: 1320, h: 445, c: 3 }, { x: 1740, h: 545, c: 4 }, { x: 2180, h: 465, c: 3 },
+      { x: 1080, h: 725, c: 4 }, { x: 1560, h: 675, c: 3 }, { x: 2020, h: 755, c: 4 }
     ];
-    ledges.forEach(([x, h, c]) => { for (let i = 0; i < c; i++) this.platforms.create(x + i * 64, WORLD_H - h, 'plat'); });
+    ledges.forEach(({ x, h, c }) => { for (let i = 0; i < c; i++) this.platforms.create(x + i * 64, WORLD_H - h, 'plat'); });
 
-    [[630, 460, 5], [1250, 680, 6], [1900, 700, 6], [2580, 480, 5]].forEach(([x, h, b]) => {
-      for (let i = 0; i < b; i++) this.platforms.create(x, WORLD_H - h + i * 64, 'wall');
-    });
+    const walls = [
+      { x: 630, h: 460, b: 5 }, { x: 1250, h: 680, b: 6 }, { x: 1900, h: 700, b: 6 }, { x: 2580, h: 480, b: 5 }
+    ];
+    walls.forEach(({ x, h, b }) => { for (let i = 0; i < b; i++) this.platforms.create(x, WORLD_H - h + i * 64, 'wall'); });
 
     this.shrine = this.add.image(3240, WORLD_H - 125, 'shrine').setDepth(4);
     this.shrineLight = this.add.circle(3240, WORLD_H - 115, 45, 0xf7dc6f, 0).setDepth(3);
@@ -118,7 +120,11 @@ class ForestScene extends Phaser.Scene {
 
     this.enemies = this.physics.add.group();
     this.shurikens = this.physics.add.group();
-    [[680, 140, 'melee'], [1850, 140, 'melee'], [920, 570, 'melee'], [1250, 140, 'ranged'], [2350, 140, 'ranged'], [1800, 600, 'ranged']].forEach(([x, h, k]) => this.spawnEnemy(x, WORLD_H - h, k));
+    const spawns = [
+      { x: 680, h: 140, k: 'melee' }, { x: 1850, h: 140, k: 'melee' }, { x: 920, h: 570, k: 'melee' },
+      { x: 1250, h: 140, k: 'ranged' }, { x: 2350, h: 140, k: 'ranged' }, { x: 1800, h: 600, k: 'ranged' }
+    ];
+    spawns.forEach(({ x, h, k }) => this.spawnEnemy(x, WORLD_H - h, k));
     this.boss = this.spawnEnemy(2960, WORLD_H - 150, 'boss');
 
     this.physics.add.collider(this.player, this.platforms);
@@ -165,9 +171,3 @@ class ForestScene extends Phaser.Scene {
 
       if (n.aiState === 'patrol') {
         n.clearTint();
-        const aggro = isBoss ? (dist < 460 && dy < 160) : isRanged ? (dist < 420 && dy < 90) : (dist < 220 && dy < 70);
-        if (aggro && t >= n.cooldownUntil) {
-          n.dir = Math.sign(dx) || 1; n.setFlipX(n.dir < 0);
-          if (isBoss && dist > 150) { n.setVelocityX(n.dir * 165); return; }
-          n.setVelocityX(0); n.aiState = 'telegraph'; n.stateUntil = t + (isBoss ? 440 : isRanged ? 420 : 480);
-        } else if (!isBoss) {
