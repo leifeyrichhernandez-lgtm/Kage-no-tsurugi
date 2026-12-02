@@ -1,0 +1,228 @@
+// AMEGATANA - Udvidelse (lægges ovenpå src/main.js uden at erstatte noget)
+(() => {
+  const NEW_WORLD_H = 1100;
+
+  // Udvid textures med bedre grafik & hoppe-frames
+  const origMakeTextures = ForestScene.prototype.makeTextures;
+  ForestScene.prototype.makeTextures = function () {
+    origMakeTextures.call(this);
+
+    const g = this.make.graphics({ x: 0, y: 0, add: false });
+    const tex = (k, w, h) => { g.generateTexture(k, w, h); g.clear(); };
+
+    // Forbedret samurai (overskriver kun teksturen i hukommelsen)
+    g.fillStyle(0x14141a).fillRect(6, 32, 20, 14);
+    g.fillStyle(0x2a2a35).fillRect(7, 16, 18, 17);
+    g.fillStyle(0xd9b38c).fillRect(10, 17, 12, 10).fillRect(10, 4, 12, 11);
+    g.fillStyle(0x111111).fillRect(8, 2, 16, 4).fillRect(8, 46, 5, 6).fillRect(19, 46, 5, 6);
+    g.fillStyle(0xb81d1d).fillRect(7, 29, 18, 4).fillRect(1, 7, 9, 3).fillRect(0, 10, 6, 3);
+    g.fillStyle(0x0b0b0e).fillRect(3, 28, 22, 3);
+    tex('samurai', 32, 52);
+
+    // Hop opad-frame
+    g.fillStyle(0x14141a).fillRect(7, 30, 18, 12).fillRect(15, 28, 10, 8);
+    g.fillStyle(0x2a2a35).fillRect(8, 14, 16, 17);
+    g.fillStyle(0xd9b38c).fillRect(10, 15, 11, 9).fillRect(10, 2, 12, 11);
+    g.fillStyle(0x111111).fillRect(8, 0, 16, 4).fillRect(8, 42, 5, 7).fillRect(20, 36, 5, 6);
+    g.fillStyle(0xb81d1d).fillRect(8, 27, 16, 4).fillRect(1, 9, 9, 3).fillRect(0, 13, 6, 4);
+    g.fillStyle(0x0b0b0e).fillRect(3, 26, 22, 3);
+    tex('samurai_jump', 32, 52);
+
+    // Fald nedad-frame
+    g.fillStyle(0x14141a).fillRect(5, 32, 22, 13);
+    g.fillStyle(0x2a2a35).fillRect(7, 17, 18, 16);
+    g.fillStyle(0xd9b38c).fillRect(10, 18, 12, 9).fillRect(10, 5, 12, 11);
+    g.fillStyle(0x111111).fillRect(8, 3, 16, 4).fillRect(7, 45, 5, 6).fillRect(19, 44, 5, 6);
+    g.fillStyle(0xb81d1d).fillRect(7, 30, 18, 4).fillRect(2, 3, 9, 3).fillRect(0, 0, 7, 3);
+    g.fillStyle(0x0b0b0e).fillRect(3, 28, 22, 3);
+    tex('samurai_fall', 32, 52);
+
+    // Forbedret ninja
+    g.fillStyle(0x09090d).fillRect(5, 8, 18, 40);
+    g.fillStyle(0x16161f).fillRect(7, 18, 14, 16);
+    g.fillStyle(0x9b1c1c).fillRect(7, 13, 14, 4).fillRect(1, 14, 6, 3);
+    g.fillStyle(0xd9b38c).fillRect(9, 11, 10, 3);
+    g.fillStyle(0x09090d).fillRect(7, 46, 5, 6).fillRect(16, 46, 5, 6);
+    tex('ninja', 28, 52);
+
+    // Bedre platform med mos
+    g.fillStyle(0x1f150d).fillRect(0, 4, 64, 14);
+    g.fillStyle(0x2f5a35).fillRect(0, 0, 64, 5);
+    g.fillStyle(0x437a4a).fillRect(4, 0, 16, 3).fillRect(34, 0, 20, 3);
+    g.fillStyle(0x244729).fillRect(12, 16, 3, 6).fillRect(46, 16, 3, 8);
+    tex('plat', 64, 24);
+
+    // Fugl (2 frames)
+    g.fillStyle(0x0a1114).fillRect(8, 8, 8, 4).fillRect(2, 2, 7, 4).fillRect(15, 2, 7, 4);
+    tex('bird_up', 24, 16);
+
+    g.fillStyle(0x0a1114).fillRect(8, 6, 8, 4).fillRect(2, 10, 7, 4).fillRect(15, 10, 7, 4);
+    tex('bird_down', 24, 16);
+
+    // Ildflue & høje bambusstammer
+    g.fillStyle(0xc8f7a6, 0.85).fillCircle(3, 3, 3);
+    tex('firefly', 6, 6);
+
+    g.fillStyle(0x0f1f15).fillRect(14, 0, 12, NEW_WORLD_H);
+    for (let y = 80; y < NEW_WORLD_H; y += 140) {
+      g.fillStyle(0x08120c).fillRect(14, y, 12, 4);
+      g.fillStyle(0x13291b).fillRect(2, y - 6, 12, 3).fillRect(26, y + 4, 12, 3);
+    }
+    tex('bamboo_tall_far', 40, NEW_WORLD_H);
+
+    g.fillStyle(0x183322).fillRect(18, 0, 20, NEW_WORLD_H);
+    for (let y = 60; y < NEW_WORLD_H; y += 150) {
+      g.fillStyle(0x0d1c12).fillRect(18, y, 20, 5);
+      g.fillStyle(0x21452e).fillRect(2, y - 8, 16, 4).fillRect(38, y + 6, 16, 4);
+    }
+    tex('bamboo_tall_near', 56, NEW_WORLD_H);
+
+    g.destroy();
+  };
+
+  // Udvid verdenen opad, tilføj parkour-platforme, fugle og ildfluer
+  const origCreate = ForestScene.prototype.create;
+  ForestScene.prototype.create = function () {
+    origCreate.call(this);
+
+    const dy = NEW_WORLD_H - H; // 560 px ekstra højde øverst
+
+    // Udvid verden og kamera opad (y går fra -560 til 540, så intet eksisterende flyttes!)
+    this.physics.world.setBounds(0, -dy, WORLD_W, NEW_WORLD_H);
+    this.cameras.main.setBounds(0, -dy, WORLD_W, NEW_WORLD_H);
+
+    // Himlen og høj bambus øverst
+    this.add.rectangle(WORLD_W / 2, -dy / 2, WORLD_W, dy + 120, 0x091316, 0.7).setDepth(-5);
+    for (let x = 30; x < WORLD_W; x += 130) {
+      this.add.image(x, (H - dy) / 2, 'bamboo_tall_far').setScrollFactor(0.25, 0.6).setAlpha(0.5).setDepth(-2);
+    }
+    for (let x = 80; x < WORLD_W; x += 200) {
+      this.add.image(x, (H - dy) / 2, 'bamboo_tall_near').setScrollFactor(0.55, 0.85).setAlpha(0.75).setDepth(-1);
+    }
+
+    // Fugle oppe i himlen
+    if (!this.anims.exists('bird_fly')) {
+      this.anims.create({
+        key: 'bird_fly',
+        frames: [{ key: 'bird_up' }, { key: 'bird_down' }],
+        frameRate: 6,
+        repeat: -1
+      });
+    }
+
+    this.birds = this.add.group();
+    for (let i = 0; i < 16; i++) {
+      const bx = Phaser.Math.Between(0, WORLD_W);
+      const by = Phaser.Math.Between(-dy + 40, 180);
+      const bird = this.add.sprite(bx, by, 'bird_up')
+        .setScrollFactor(0.35, 0.5)
+        .setAlpha(Phaser.Math.FloatBetween(0.55, 0.9))
+        .setScale(Phaser.Math.FloatBetween(0.8, 1.3))
+        .setDepth(1);
+      bird.play('bird_fly');
+      bird.speed = Phaser.Math.FloatBetween(35, 75) * (Math.random() < 0.5 ? 1 : -1);
+      bird.setFlipX(bird.speed < 0);
+      this.birds.add(bird);
+    }
+
+    // Ekstra parkour-platforme hele vejen op i højden
+    const highLedges = [
+      { x: 460, y: 145, count: 3 },
+      { x: 860, y: 65, count: 4 },
+      { x: 1320, y: 125, count: 3 },
+      { x: 1740, y: 35, count: 4 },
+      { x: 2180, y: 115, count: 3 },
+      { x: 2620, y: 45, count: 3 },
+      { x: 620, y: -75, count: 3 },
+      { x: 1080, y: -155, count: 4 },
+      { x: 1540, y: -95, count: 3 },
+      { x: 1980, y: -185, count: 4 },
+      { x: 2440, y: -105, count: 3 },
+      { x: 2820, y: -215, count: 4 }
+    ];
+
+    highLedges.forEach(({ x, y, count }) => {
+      for (let i = 0; i < count; i++) {
+        this.platforms.create(x + i * 64, y, 'plat');
+      }
+    });
+
+    // Et par ninjaer oppe i højden også
+    [920, 1800, 2040].forEach((nx, idx) => {
+      const ny = idx === 2 ? -240 : -10;
+      const n = this.spawnNinja(nx);
+      n.setPosition(nx, ny);
+      n.spawnX = nx;
+    });
+
+    // Regn i det øverste område + ildfluer i skoven
+    this.add.particles(0, -dy, 'rain', {
+      x: { min: 0, max: WORLD_W },
+      y: 0,
+      lifespan: 1000,
+      speedY: { min: 520, max: 680 },
+      speedX: -90,
+      angle: 10,
+      quantity: 8,
+      frequency: 20,
+      alpha: { start: 0.45, end: 0.1 }
+    }).setDepth(20);
+
+    this.add.particles(0, 0, 'firefly', {
+      x: { min: 0, max: WORLD_W },
+      y: { min: -250, max: H - 90 },
+      lifespan: 3200,
+      speedX: { min: -18, max: 18 },
+      speedY: { min: -15, max: 15 },
+      scale: { start: 0.5, end: 1.1 },
+      alpha: { start: 0, end: 0.75 },
+      yoyo: true,
+      quantity: 1,
+      frequency: 240
+    }).setDepth(18);
+  };
+
+  // Udvid update med højere hop, hoppe-animation og fuglenes bevægelse
+  const origUpdate = ForestScene.prototype.update;
+  ForestScene.prototype.update = function (t, delta) {
+    const p = this.player;
+    const wasOnFloor = p.body.blocked.down;
+
+    origUpdate.call(this, t, delta);
+
+    // Gør hoppet højere lige i det øjeblik afsættet sker
+    if (wasOnFloor && p.body.velocity.y < -500 && p.body.velocity.y > -600) {
+      p.setVelocityY(-680);
+      this.tweens.add({
+        targets: p,
+        scaleX: 0.82,
+        scaleY: 1.18,
+        duration: 90,
+        yoyo: true
+      });
+    }
+
+    // Skift tekstur efter om spilleren hopper op eller falder ned
+    const onFloorNow = p.body.blocked.down;
+    if (!onFloorNow) {
+      if (p.body.velocity.y < -40 && p.texture.key !== 'samurai_jump') {
+        p.setTexture('samurai_jump');
+      } else if (p.body.velocity.y > 40 && p.texture.key !== 'samurai_fall') {
+        p.setTexture('samurai_fall');
+      }
+    } else if (p.texture.key !== 'samurai') {
+      p.setTexture('samurai');
+    }
+
+    // Flyt fuglene på himlen
+    const dt = (delta || 16.6) / 1000;
+    if (this.birds) {
+      this.birds.children.iterate(b => {
+        if (!b) return;
+        b.x += b.speed * dt;
+        if (b.speed > 0 && b.x > WORLD_W + 40) b.x = -40;
+        else if (b.speed < 0 && b.x < -40) b.x = WORLD_W + 40;
+      });
+    }
+  };
+})();
