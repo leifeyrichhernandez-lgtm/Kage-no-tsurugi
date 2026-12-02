@@ -226,7 +226,7 @@ class ForestScene extends Phaser.Scene {
 
     // fjender & projektiler
     this.enemies = this.physics.add.group();
-    this.shurikens = this.physics.add.group({ allowGravity: false });
+    this.shurikens = this.physics.add.group();
 
     this.spawnNinja(680, WORLD_H - 140, 'melee');
     this.spawnNinja(1850, WORLD_H - 140, 'melee');
@@ -252,3 +252,4 @@ class ForestScene extends Phaser.Scene {
       x: { min: 0, max: WORLD_W },
       y: { min: 0, max: WORLD_H - 300 },
       lifespan: 950,
+      speedY: { min: 540, max: 700 },
