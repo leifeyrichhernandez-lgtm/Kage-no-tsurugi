@@ -1,0 +1,59 @@
+// AMEGATANA - Fugle på himlen (src/birds.js)
+(() => {
+  const waitForGame = setInterval(() => {
+    const game = Phaser.GAMES && Phaser.GAMES[0];
+    const scene = game && game.scene && game.scene.getScene('Forest');
+    if (!scene || !scene.sys || !scene.sys.isActive()) return;
+
+    clearInterval(waitForGame);
+
+    // Tegn fuglens to vinge-stillinger
+    const g = scene.make.graphics({ x: 0, y: 0, add: false });
+    g.fillStyle(0x0a1114).fillRect(8, 8, 8, 4).fillRect(2, 2, 7, 4).fillRect(15, 2, 7, 4);
+    g.generateTexture('bird_up', 24, 16);
+    g.clear();
+
+    g.fillStyle(0x0a1114).fillRect(8, 6, 8, 4).fillRect(2, 10, 7, 4).fillRect(15, 10, 7, 4);
+    g.generateTexture('bird_down', 24, 16);
+    g.destroy();
+
+    if (!scene.anims.exists('bird_fly')) {
+      scene.anims.create({
+        key: 'bird_fly',
+        frames: [{ key: 'bird_up' }, { key: 'bird_down' }],
+        frameRate: 6,
+        repeat: -1
+      });
+    }
+
+    // Opret 12 fugle på himlen
+    const worldW = scene.physics.world.bounds.width || 3200;
+    const birds = [];
+    for (let i = 0; i < 12; i++) {
+      const bird = scene.add.sprite(
+        Phaser.Math.Between(0, worldW),
+        Phaser.Math.Between(50, 220),
+        'bird_up'
+      )
+        .setScrollFactor(0.35, 0.5)
+        .setAlpha(Phaser.Math.FloatBetween(0.55, 0.9))
+        .setScale(Phaser.Math.FloatBetween(0.8, 1.3))
+        .setDepth(1);
+
+      bird.play('bird_fly');
+      bird.speed = Phaser.Math.FloatBetween(35, 75) * (Math.random() < 0.5 ? 1 : -1);
+      bird.setFlipX(bird.speed < 0);
+      birds.push(bird);
+    }
+
+    // Flyt fuglene hvert frame uden at røre scene.update
+    scene.events.on('update', (_, delta) => {
+      const dt = delta / 1000;
+      for (const b of birds) {
+        b.x += b.speed * dt;
+        if (b.speed > 0 && b.x > worldW + 40) b.x = -40;
+        else if (b.speed < 0 && b.x < -40) b.x = worldW + 40;
+      }
+    });
+  }, 100);
+})();
